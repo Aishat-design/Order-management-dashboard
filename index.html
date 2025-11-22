@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order management dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="app-wrapper">
+      <section
+        class="sidebar customer-sidebar"
+        aria-label="Customer information"
+      >
+        <div class="brand">
+          <h1 class="brand-title">OrderFlow</h1>
+        </div>
+
+        <section class="customer-card" aria-labelledby="customer-heading">
+          <h2 id="customer-heading" class="customer-title">Customer</h2>
+
+          <div class="customer-profile">
+            <img
+              src="./images/Portrait image.JPG"
+              alt="Reference image"
+              class="customer-avatar"
+            />
+
+            <div class="customer-meta">
+              <p class="customer-name">Aisha Bello</p>
+              <p class="customer-role">Frequent buyer</p>
+            </div>
+          </div>
+
+          <div class="customer-contact">
+            <p><strong>Email:</strong> aisha.bello@example.com</p>
+            <p><strong>Phone:</strong> +234 801 234 5678</p>
+            <p><strong>Location:</strong> Lagos, Nigeria</p>
+          </div>
+
+          <div class="customer-stats">
+            <div class="stat">
+              <p class="stat-value">18</p>
+              <p class="stat-label">Orders</p>
+            </div>
+            <div class="stat">
+              <p class="stat-value">$4,820</p>
+              <p class="stat-label">Total spent</p>
+            </div>
+          </div>
+
+          <div class="customer-actions">
+            <button class="btn message-btn">
+              <i class="ri-mail-line"></i> Message
+            </button>
+            <button class="btn profile-btn">
+              <i class="ri-user-3-line"></i> View Profile
+            </button>
+          </div>
+        </section>
+
+        <nav class="sidebar-nav" aria-label="Sidebar navigation">
+          <a class="nav-item active"><i class="ri-list-check-2"></i> Orders</a>
+          <a class="nav-item"><i class="ri-truck-line"></i> Shipments</a>
+          <a class="nav-item"><i class="ri-archive-line"></i> Inventory</a>
+          <a class="nav-item"><i class="ri-settings-3-line"></i> Settings</a>
+        </nav>
+      </section>
+
+      <main class="main-area" aria-live="polite">
+        <header class="topbar">
+          <div class="topbar-left">
+            <h2 class="page-title">Orders</h2>
+            <p class="page-subtitle">
+              Manage recent orders, track delivery, and view customer details.
+            </p>
+          </div>
+
+          <div class="topbar-right">
+            <div class="top-actions">
+              <button class="icon-btn" title="Notifications">
+                <i class="ri-notification-3-line"></i>
+              </button>
+              <button class="icon-btn" title="Refresh">
+                <i class="ri-refresh-line"></i>
+              </button>
+              <button class="btn primary-btn">New Order</button>
+            </div>
+          </div>
+        </header>
+
+        <section class="controls" aria-label="Filters and search">
+          <form class="search-form" role="search" aria-label="Search orders">
+            <label for="order-search" class="sr-only">Search orders</label>
+            <input
+              id="order-search"
+              name="q"
+              class="search-field"
+              type="search"
+              placeholder="Search by order ID, customer, product..."
+            />
+          </form>
+
+          <div
+            class="filter-group"
+            role="tablist"
+            aria-label="Order status filters"
+          >
+            <button class="filter-chip active" data-filter="all">All</button>
+            <button class="filter-chip" data-filter="shipping">Shipping</button>
+            <button class="filter-chip" data-filter="pending">Pending</button>
+            <button class="filter-chip" data-filter="cancelled">
+              Cancelled
+            </button>
+          </div>
+
+          <div class="date-range">
+            <label for="from-date" class="sr-only">From</label>
+            <input id="from-date" type="date" name="from" />
+            <span class="date-sep">—</span>
+            <label for="to-date" class="sr-only">To</label>
+            <input id="to-date" type="date" name="to" />
+          </div>
+        </section>
+
+        <section class="content-grid">
+          <section class="order-list" aria-label="Order list">
+            <section
+              class="order-card"
+              tabindex="0"
+              aria-labelledby="order-1-id"
+              role="article"
+            >
+              <div class="order-left">
+                <h3 id="order-1-id" class="order-id">ORD-87231</h3>
+                <p class="order-customer">
+                  Samuel Ade — <span class="muted">3 items</span>
+                </p>
+                <p class="order-date muted">Placed: Nov 10, 2025</p>
+              </div>
+
+              <div class="order-center">
+                <p class="order-total"><strong>$182.00</strong></p>
+                <p class="order-method muted">Payment: Card</p>
+              </div>
+
+              <div class="order-right">
+                <span class="status shipping" aria-hidden="true">Shipping</span>
+                <button class="btn ghost">
+                  Details <i class="ri-arrow-right-s-line"></i>
+                </button>
+              </div>
+            </section>
+
+            <section
+              class="order-card"
+              tabindex="0"
+              aria-labelledby="order-2-id"
+              role="article"
+            >
+              <div class="order-left">
+                <h3 id="order-2-id" class="order-id">ORD-87212</h3>
+                <p class="order-customer">
+                  Olivia Martins — <span class="muted">1 item</span>
+                </p>
+                <p class="order-date muted">Placed: Nov 8, 2025</p>
+              </div>
+
+              <div class="order-center">
+                <p class="order-total"><strong>$49.50</strong></p>
+                <p class="order-method muted">Payment: PayPal</p>
+              </div>
+
+              <div class="order-right">
+                <span class="status pending" aria-hidden="true">Pending</span>
+                <button class="btn ghost">
+                  Details <i class="ri-arrow-right-s-line"></i>
+                </button>
+              </div>
+            </section>
+
+            <section
+              class="order-card"
+              tabindex="0"
+              aria-labelledby="order-3-id"
+              role="article"
+            >
+              <div class="order-left">
+                <h3 id="order-3-id" class="order-id">ORD-87190</h3>
+                <p class="order-customer">
+                  Kofi Mensah — <span class="muted">2 items</span>
+                </p>
+                <p class="order-date muted">Placed: Nov 2, 2025</p>
+              </div>
+
+              <div class="order-center">
+                <p class="order-total"><strong>$320.00</strong></p>
+                <p class="order-method muted">Payment: Bank transfer</p>
+              </div>
+
+              <div class="order-right">
+                <span class="status cancelled" aria-hidden="true"
+                  >Cancelled</span
+                >
+                <button class="btn ghost">
+                  Details <i class="ri-arrow-right-s-line"></i>
+                </button>
+              </div>
+            </section>
+
+            <section
+              class="order-card"
+              tabindex="0"
+              aria-labelledby="order-4-id"
+              role="article"
+            >
+              <div class="order-left">
+                <h3 id="order-4-id" class="order-id">ORD-87144</h3>
+                <p class="order-customer">
+                  Grace N. — <span class="muted">4 items</span>
+                </p>
+                <p class="order-date muted">Placed: Oct 25, 2025</p>
+              </div>
+
+              <div class="order-center">
+                <p class="order-total"><strong>$610.00</strong></p>
+                <p class="order-method muted">Payment: Card</p>
+              </div>
+
+              <div class="order-right">
+                <span class="status shipping" aria-hidden="true">Shipping</span>
+                <button class="btn ghost">
+                  Details <i class="ri-arrow-right-s-line"></i>
+                </button>
+              </div>
+            </section>
+          </section>
+
+          <section class="order-preview" aria-label="Order preview">
+            <section class="preview-header">
+              <h3 class="preview-title">Order Preview</h3>
+              <p class="preview-sub">Select an order to see details</p>
+            </section>
+
+            <section class="preview-card">
+              <div class="preview-row">
+                <p class="label">Order ID</p>
+                <p class="value">ORD-87231</p>
+              </div>
+
+              <div class="preview-row">
+                <p class="label">Customer</p>
+                <p class="value">Samuel Ade</p>
+              </div>
+
+              <div class="preview-row">
+                <p class="label">Placed</p>
+                <p class="value">Nov 10, 2025</p>
+              </div>
+
+              <div class="preview-row">
+                <p class="label">Delivery</p>
+                <p class="value">
+                  <span class="status shipping">Shipping</span>
+                </p>
+              </div>
+
+              <div class="preview-row">
+                <p class="label">Items</p>
+                <ul class="items-list">
+                  <li>Wireless Mouse ×1 — $25.00</li>
+                  <li>Keyboard Cover ×2 — $57.00</li>
+                  <li>USB Hub ×1 — $100.00</li>
+                </ul>
+              </div>
+
+              <div class="preview-row total-row">
+                <p class="label">Total</p>
+                <p class="value total-amount"><strong>$182.00</strong></p>
+              </div>
+
+              <div class="preview-actions">
+                <button class="btn primary-btn">
+                  <i class="ri-download-line"></i> Export
+                </button>
+                <button class="btn outline-btn">
+                  <i class="ri-mail-line"></i> Contact Customer
+                </button>
+              </div>
+            </section>
+          </section>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
